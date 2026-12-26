@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geografía e Historia 3.º ESO - Revoluciones liberales</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GeoHis">
+<meta name="theme-color" content="#222">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #fafafa;
+    color: #1a1a1a;
+    line-height: 1.6;
+    padding: 0 1.5rem 2rem;
+    padding-top: 3.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* Sticky top bar */
+  .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .top-bar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.7rem;
+    border: 1.5px solid #ccc;
+    border-radius: 5px;
+    background: #fafafa;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #444;
+    transition: all 0.15s;
+  }
+  .top-bar-btn:hover { border-color: #888; background: #eee; }
+  .top-bar-btn svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+  .top-bar-btn.exam { color: #1565c0; border-color: #1565c0; }
+  .top-bar-btn.exam:hover { background: #e3f2fd; }
+  .top-bar-btn.tema { color: #555; border-color: #999; font-size: 0.7rem; padding: 0.3rem 0.5rem; min-width: 1.8rem; justify-content: center; }
+  .top-bar-btn.tema:hover { background: #e8e8e8; border-color: #666; }
+
+  /* Back to top */
+  .btn-top {
+    position: fixed;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    z-index: 100;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    border: 1.5px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    transition: all 0.2s;
+  }
+  .btn-top:hover { border-color: #888; background: #f0f0f0; }
+  .btn-top svg { width: 16px; height: 16px; fill: #555; }
+  .btn-top.visible { display: flex; }
+
+  .page-ref { font-size: 0.65em; color: #999; font-weight: 400; margin-left: 0.3em; }
+
+  .flow-svg { max-width: 460px; display: block; margin: 0.8rem auto; }
+  .study-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 0.5rem 0; }
+  .study-table th { background: #333; color: #fff; padding: 0.35rem 0.5rem; text-align: left; font-weight: 600; }
+  .study-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  .study-table tr:last-child td { border-bottom: none; }
+  .study-table td:first-child { font-weight: 600; white-space: nowrap; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body.dark .study-table th { background: #444; color: #eee; }
+  body.dark .study-table td { border-color: #555; }
+  @media (max-width: 600px) {
+    body { font-size: 0.85rem; padding: 0.5rem; }
+    h1 { font-size: 1.25rem; }
+    h2 { font-size: 1rem; }
+    .card-body { padding: 0.6rem; }
+    .study-table { font-size: 0.75rem; }
+    .study-table td:first-child { white-space: normal; }
+    .study-table th, .study-table td { padding: 0.25rem 0.35rem; }
+    .top-bar { gap: 0.3rem; padding: 0.4rem; }
+    .top-bar-btn { font-size: 0.65rem; padding: 0.25rem 0.4rem; }
+  }
+  body.dark .page-ref { color: #777; }
+  @media print { .page-ref { display: none; } }
+  h1 {
+    font-size: 1.5rem;
+    margin: 1.5rem 0 0.2rem;
+    color: #111;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.05rem;
+    color: #888;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin: 0 0 1rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Cards */
+  .card {
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1rem;
+    background: #f5f5f5;
+    border-bottom: 1px solid #e8e8e8;
+    cursor: default;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .card-header h3 {
+    font-size: 0.9rem;
+    background: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    color: #333;
+    flex: 1;
+    transition: color 0.3s;
+  }
+  .card-speak {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    border: 1.5px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: 0.5rem;
+    transition: all 0.15s;
+  }
+  .card-speak:hover { border-color: #1976d2; background: #e3f2fd; }
+  .card-speak.speaking { border-color: #d32f2f; background: #ffebee; }
+  .card-speak svg { width: 13px; height: 13px; fill: #666; }
+  .card-speak:hover svg { fill: #1976d2; }
+  .card-speak.speaking svg { fill: #d32f2f; }
+  .card-body {
+    padding: 0.8rem 1rem 0.9rem;
+  }
+  .card-body section {
+    margin-bottom: 0.6rem;
+  }
+  .card-body section:last-child { margin-bottom: 0; }
+  .card-body section > p { margin-bottom: 0.4rem; }
+  .card-body ul, .card-body ol { margin: 0.3rem 0 0.5rem 1.4rem; }
+  .card-body li { margin-bottom: 0.25rem; line-height: 1.55; }
+  .card-body li li { margin-bottom: 0.15rem; }
+  .card-body strong { color: #111; }
+
+  /* Aviso & vocab inside cards */
+  .aviso {
+    background: #fff8e1;
+    border-left: 3px solid #f9a825;
+    padding: 0.5rem 0.8rem;
+    margin: 0.5rem 0;
+    border-radius: 5px;
+    transition: background 0.3s;
+  }
+  .aviso-titulo { font-weight: 700; margin-bottom: 0.2rem; }
+  .vocab-titulo { font-weight: 700; margin-bottom: 0.2rem; }
+  .study-table td.plano { font-weight: 700; white-space: nowrap; }
+  .memo-letra { width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #222; color: #fff; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; margin-right: 0.1rem; vertical-align: middle; }
+  body.dark .memo-letra { background: #ddd; color: #111; }
+  .nota { font-size: 0.8rem; color: #777; font-style: italic; border-top: 1px solid #ddd; padding-top: 0.3rem; margin: 0.5rem 0 0; }
+  body.dark .nota { color: #bbb; border-color: #444; }
+  .extra { border: 1px dashed #aaa; border-radius: 6px; padding: 0.5rem 0.7rem; margin: 0.6rem 0 0.2rem; font-size: 0.85rem; color: #555; background: #fafafa; }
+  .extra p { margin: 0.25rem 0; }
+  .extra-titulo { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: #888; font-weight: 700; }
+  .extra-tag { background: #fff; color: #000; text-transform: none; letter-spacing: 0; font-weight: 700; font-style: italic; border: 1px solid #ccc; border-radius: 10px; padding: 0 0.4rem; margin-left: 0.3rem; }
+  .extra-sub { font-weight: 700; color: #444; }
+  body.dark .extra { background: #262626; border-color: #555; color: #bbb; }
+  body.dark .extra-sub { color: #ddd; }
+  .exam-topic-btn.opt { width: auto; padding: 0 0.6rem; font-size: 0.75rem; border-style: dashed; }
+  .vocab {
+    background: #e3f2fd;
+    border-left: 3px solid #1976d2;
+    padding: 0.45rem 0.8rem;
+    margin: 0.5rem 0;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    transition: background 0.3s;
+  }
+  .vocab p { margin-bottom: 0.2rem; }
+  .vocab p:last-child { margin-bottom: 0; }
+
+  /* Formulas centered */
+  .formula {
+    text-align: center;
+    font-size: 0.95rem;
+    margin: 0.5rem 0;
+    padding: 0.4rem;
+    background: #f8f8f8;
+    border-radius: 5px;
+    border: 1px dashed #ddd;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  /* Dark mode */
+  body.dark { background: #1a1a1a; color: #ddd; }
+  body.dark .top-bar { background: #252525; border-color: #444; }
+  body.dark .top-bar-btn { background: #333; border-color: #555; color: #ccc; }
+  body.dark .top-bar-btn:hover { background: #444; border-color: #888; }
+  body.dark .top-bar-btn.exam { color: #64b5f6; border-color: #64b5f6; }
+  body.dark .top-bar-btn.tema { color: #aaa; border-color: #666; }
+  body.dark .top-bar-btn.tema:hover { background: #444; border-color: #888; }
+  body.dark .btn-top { background: #333; border-color: #555; }
+  body.dark .btn-top svg { fill: #ccc; }
+  body.dark h1 { color: #eee; }
+  body.dark h2 { color: #777; }
+  body.dark .card { background: #242424; border-color: #383838; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+  body.dark .card-header { background: #2a2a2a; border-color: #383838; }
+  body.dark .card-header h3 { color: #ddd; }
+  body.dark .card-body strong { color: #fff; }
+  body.dark .card-speak { background: #333; border-color: #555; }
+  body.dark .card-speak svg { fill: #aaa; }
+  body.dark .card-speak:hover { background: #1a3a5c; border-color: #42a5f5; }
+  body.dark .card-speak:hover svg { fill: #64b5f6; }
+  body.dark .aviso { background: #3a2e00; border-color: #f9a825; }
+  body.dark .vocab { background: #0d2137; border-color: #42a5f5; }
+  body.dark .formula { background: #2a2a2a; border-color: #444; }
+
+  /* Exam mode */
+  #examView { display: none; }
+  #examView.active { display: block; }
+  #studyContent.hidden { display: none; }
+
+  .exam-topic-selector { margin-bottom: 1rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .exam-topic-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 2px solid #222;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .exam-topic-btn:hover { background: #f0f0f0; }
+  .exam-topic-btn.active { background: #222; color: #fff; }
+  .exam-btn-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: none;
+    border-radius: 6px;
+    background: #1565c0;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.15s;
+    margin-left: 0.3rem;
+  }
+  .exam-btn-go:hover { background: #1976d2; }
+  .exam-btn-go svg { width: 16px; height: 16px; fill: #fff; }
+  .exam-btn {
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .exam-btn-start { background: #222; color: #fff; }
+  .exam-btn-start:hover { background: #444; }
+
+  .exam-session { display: none; }
+  .exam-session.active { display: block; }
+
+  .ex-progress-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+  .ex-score-live { font-size: 0.8rem; font-weight: 700; display: flex; gap: 0.6rem; }
+  .ex-score-live span { font-size: 0.85rem; }
+  .ex-progress-bar { height: 6px; background: #e0e0e0; border-radius: 3px; margin-bottom: 1rem; overflow: hidden; }
+  .ex-progress-fill { height: 100%; background: #222; border-radius: 3px; transition: width 0.4s ease; }
+  .ex-progress-text { font-size: 0.8rem; color: #888; margin-bottom: 0.5rem; }
+
+  .ex-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 0.8rem;
+    justify-content: flex-end;
+  }
+  .ex-toolbar-sep { width: 1px; height: 20px; background: #ddd; margin: 0 0.15rem; }
+  .ex-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.25rem 0.45rem;
+    border: 1.5px solid #ccc;
+    border-radius: 5px;
+    background: #fafafa;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #555;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .ex-icon-btn:hover { border-color: #888; background: #f0f0f0; }
+  .ex-icon-btn:active { background: #e0e0e0; }
+  .ex-icon-btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+  .ex-icon-btn.disabled { opacity: 0.25; pointer-events: none; }
+  .ex-icon-btn.muted { border-color: #d32f2f; color: #d32f2f; }
+  .ex-icon-btn.muted:hover { background: #ffebee; }
+  .ex-icon-btn.counting { border-color: #1976d2; color: #1976d2; background: #e3f2fd; }
+  .ex-icon-btn.counting:hover { background: #bbdefb; }
+  .ex-icon-btn.reveal { color: #1976d2; border-color: #1976d2; }
+  .ex-icon-btn.reveal:hover { background: #e3f2fd; }
+  .ex-icon-btn.home { color: #555; border-color: #aaa; }
+  .ex-icon-btn.home:hover { background: #e0e0e0; }
+  .ex-icon-btn.a-correct { color: #2e7d32; border-color: #2e7d32; }
+  .ex-icon-btn.a-correct:hover { background: #2e7d32; color: #fff; }
+  .ex-icon-btn.a-partial { color: #b78200; border-color: #f9a825; }
+  .ex-icon-btn.a-partial:hover { background: #f9a825; color: #fff; }
+  .ex-icon-btn.a-wrong { color: #d32f2f; border-color: #d32f2f; }
+  .ex-icon-btn.a-wrong:hover { background: #d32f2f; color: #fff; }
+
+  .ex-panel {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 0.6rem;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .ex-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04rem;
+  }
+  .ex-panel-header .arrow {
+    font-size: 0.7rem;
+    transition: transform 0.2s;
+    color: #999;
+  }
+  .ex-panel.collapsed .ex-panel-header .arrow { transform: rotate(-90deg); }
+  .ex-panel-body {
+    padding: 0.5rem 0.9rem 0.7rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    max-height: 600px;
+    overflow: hidden;
+  }
+  .ex-panel.collapsed .ex-panel-body {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .ex-panel-body ul { margin: 0.3rem 0 0 1.2rem; }
+  .ex-panel-body li { margin-bottom: 0.2rem; }
+
+  .ex-panel-q { border-left: 4px solid #42a5f5; }
+  .ex-panel-q .ex-panel-header { color: #1565c0; background: #e3f2fd; }
+  .ex-panel-a { border-left: 4px solid #2e7d32; }
+  .ex-panel-a .ex-panel-header { color: #2e7d32; background: #f5fdf5; }
+
+  .ex-section-label { font-size: 0.8rem; color: #999; margin-bottom: 0.3rem; }
+
+  .ex-results { display: none; }
+  .ex-results.active { display: block; }
+  .ex-results h2 { font-size: 1.15rem; margin-bottom: 0.8rem; }
+  .ex-score-bar-container { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+  .ex-score-label { font-size: 0.8rem; font-weight: 600; min-width: 4.5rem; }
+  .ex-score-bar { flex: 1; height: 10px; background: #e0e0e0; border-radius: 5px; overflow: hidden; }
+  .ex-score-bar-fill { height: 100%; border-radius: 5px; transition: width 0.6s ease; }
+  .ex-score-bar-fill.correct { background: #2e7d32; }
+  .ex-score-bar-fill.partial { background: #f9a825; }
+  .ex-score-bar-fill.wrong { background: #d32f2f; }
+  .ex-score-pct { font-size: 0.8rem; font-weight: 700; min-width: 2.5rem; text-align: right; }
+  .ex-results-section { margin-top: 1.2rem; }
+  .ex-results-section h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .ex-review-list { list-style: none; padding: 0; }
+  .ex-review-item { padding: 0.5rem 0.7rem; margin-bottom: 0.4rem; border-radius: 6px; font-size: 0.85rem; line-height: 1.45; }
+  .ex-review-item.wrong { background: #ffebee; border-left: 3px solid #d32f2f; }
+  .ex-review-item.partial { background: #fff8e1; border-left: 3px solid #f9a825; }
+  .ex-review-item-section { font-size: 0.75rem; color: #888; }
+  .ex-review-item-q { font-weight: 600; margin: 0.15rem 0; }
+  .ex-review-item-a { color: #555; }
+  .ex-results-actions { margin-top: 1.2rem; display: flex; gap: 0.5rem; }
+
+  .ex-warning { background: #fff8e1; border-left: 3px solid #f9a825; padding: 0.6rem 0.8rem; margin-bottom: 1rem; border-radius: 4px; font-size: 0.85rem; display: none; }
+  .ex-warning.active { display: block; }
+
+  /* Dark mode — exam panels */
+  body.dark .ex-panel { border-color: #444; }
+  body.dark .ex-panel-q { border-left-color: #42a5f5; }
+  body.dark .ex-panel-q .ex-panel-header { background: #0d2137; color: #64b5f6; }
+  body.dark .ex-panel-a { border-left-color: #4caf50; }
+  body.dark .ex-panel-a .ex-panel-header { background: #0d2a0d; color: #66bb6a; }
+  body.dark .ex-panel-body { color: #ddd; }
+  body.dark .ex-icon-btn { background: #333; border-color: #555; color: #ccc; }
+  body.dark .ex-icon-btn:hover { background: #444; }
+  body.dark .exam-topic-btn { border-color: #888; color: #ccc; background: #333; }
+  body.dark .exam-topic-btn.active { background: #ddd; color: #111; }
+  body.dark .ex-section-label { color: #777; }
+  body.dark .ex-review-item.wrong { background: #3a1010; }
+  body.dark .ex-review-item.partial { background: #3a2e00; }
+  body.dark .ex-review-item-a { color: #aaa; }
+
+  @media print {
+    .top-bar, .btn-top, #examView, .card-speak { display: none !important; }
+    body, body.dark { padding: 0.3rem; padding-top: 0; font-size: 0.8rem; line-height: 1.4; background: #fff !important; color: #000 !important; max-width: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.dark h1, body.dark h2, body.dark h3, body.dark strong, body.dark .card-body, body.dark p, body.dark li { color: #000 !important; }
+    h2 { color: #000 !important; }
+    body.dark .card { background: #fff !important; border-color: #ccc !important; }
+    body.dark .card-header { background: #f0f0f0 !important; border-color: #ddd !important; }
+    body.dark .card-header h3 { color: #000 !important; }
+    body.dark .aviso { background: #fff8e1 !important; }
+    body.dark .vocab { background: #e3f2fd !important; }
+    body.dark .formula { background: #f5f5f5 !important; border-color: #ccc !important; }
+    h1 { font-size: 1.1rem; margin: 0.4rem 0 0.1rem; letter-spacing: 0; }
+    h2 { font-size: 0.8rem; margin: 0 0 0.3rem; }
+    .card { border: 1px solid #ccc; box-shadow: none; margin-bottom: 0.4rem; border-radius: 6px; page-break-inside: auto; }
+    .card-header { page-break-after: avoid; }
+    .study-table tr { page-break-inside: avoid; }
+    .card-header { padding: 0.25rem 0.5rem; background: #f0f0f0; border-bottom: 1px solid #ddd; }
+    .card-header h3 { font-size: 0.8rem; color: #000; }
+    .card-body { padding: 0.3rem 0.5rem 0.4rem; }
+    .card-body section { margin-bottom: 0.25rem; }
+    .card-body section > p { margin-bottom: 0.15rem; }
+    .card-body ul, .card-body ol { margin: 0.1rem 0 0.2rem 1.1rem; }
+    .card-body li { margin-bottom: 0.08rem; line-height: 1.35; }
+    .formula { padding: 0.15rem 0.3rem; margin: 0.2rem 0; background: #f5f5f5; border: 1px dashed #ccc; }
+    .aviso, .vocab { padding: 0.25rem 0.5rem; margin: 0.2rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-bar" id="topBar">
+  <button class="top-bar-btn" onclick="window.print()" title="Imprimir">
+    <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+    Imprimir
+  </button>
+  <button class="top-bar-btn exam" id="btnExamMode" title="Examen">
+    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+    Examen
+  </button>
+  <button class="top-bar-btn tema" onclick="document.getElementById('ep1').scrollIntoView({behavior:'smooth'})" title="Ir al epígrafe 1">1</button>
+  <button class="top-bar-btn tema" onclick="document.getElementById('ep2').scrollIntoView({behavior:'smooth'})" title="Ir al epígrafe 2">2</button>
+  <button class="top-bar-btn tema" onclick="document.getElementById('ep3').scrollIntoView({behavior:'smooth'})" title="Ir al epígrafe 3">3</button>
+  <button class="top-bar-btn tema" onclick="document.getElementById('ep4').scrollIntoView({behavior:'smooth'})" title="Ir al epígrafe 4">4</button>
+  <button class="top-bar-btn tema" onclick="document.getElementById('ep5').scrollIntoView({behavior:'smooth'})" title="Ir al epígrafe 5">5</button>
+  <button class="top-bar-btn tema" onclick="document.getElementById('ep6').scrollIntoView({behavior:'smooth'})" title="Ir al epígrafe 6">6</button>
+  <button class="top-bar-btn" id="btnThemeToggle" title="Cambiar tema">
+    <svg viewBox="0 0 24 24" id="themeIcon"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+  </button>
+</nav>
+
+<button class="btn-top" id="btnTop" title="Ir arriba">
+  <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+</button>
+
+<div id="studyContent">
+<h1 id="ep1">1 Los procesos revolucionarios <span class="page-ref">(pág. 230)</span></h1>
+<p>Las reformas ilustradas no solucionaron los problemas del Antiguo Régimen. Por eso su final llegó por la vía de la <strong>revolución</strong>: un cambio rápido y profundo respecto a una situación precedente.</p>
+
+<div class="card">
+  <div class="card-header">
+    <h3>1.1 Las revoluciones burguesas y el final del Antiguo Régimen <span class="page-ref">(pág. 230)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>Empezaron a finales del siglo XVIII y se llaman <strong>«revoluciones burguesas»</strong> porque las protagonizó la <strong>burguesía</strong>, que fue la gran beneficiada, aunque también participaron y se beneficiaron otros grupos sociales.</p>
+      <p>Fueron ante todo revoluciones políticas, pero el deseo de cambio y de ruptura influyó también en otros aspectos de la vida.</p>
+    </section>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>1.2 Los cambios revolucionarios <span class="page-ref">(pág. 230)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <div class="table-scroll">
+<table class="study-table">
+  <tr><th>Plano</th><th>Antes</th><th>Después</th></tr>
+  <tr><td class="plano"><span class="memo-letra">P</span>olítico</td><td><strong>Absolutismo</strong>: el rey tenía todo el poder.</td><td><strong>Sistema liberal</strong>: derechos de la ciudadanía, <strong>soberanía nacional</strong> y <strong>división de poderes</strong>.</td></tr>
+  <tr><td class="plano"><span class="memo-letra">E</span>conómico</td><td>Predominaba la <strong>economía agraria</strong>.</td><td>La <strong>Revolución Industrial</strong> trajo una economía industrial y urbana.</td></tr>
+  <tr><td class="plano"><span class="memo-letra">S</span>ocial</td><td><strong>Sociedad estamental</strong>: se era noble o no por nacimiento, con privilegios.</td><td><strong>Sociedad de clases</strong>: cuenta el mérito, medido por la riqueza. Manda la <strong>burguesía</strong>.</td></tr>
+  <tr><td class="plano"><span class="memo-letra">A</span>rtístico</td><td><strong>Neoclasicismo</strong>.</td><td><strong>Romanticismo</strong> y <strong>realismo</strong>, que abren camino a las vanguardias.</td></tr>
+</table>
+      </div>
+      <p>Las primeras revoluciones fueron en <strong>América del Norte</strong> (1766) y en <strong>Francia</strong> (1789), y sirvieron de modelo a otros países europeos y americanos.</p>
+      <p>La Revolución Francesa marca el fin de la <strong>Edad Moderna</strong> y el inicio de la <strong>Edad Contemporánea</strong>, que llega hasta hoy.</p>
+    </section>
+  </div>
+</div>
+
+<h1 id="ep2">2 La revolución de Estados Unidos <span class="page-ref">(pág. 232)</span></h1>
+
+<p>A finales del siglo XVIII, las <strong>trece colonias británicas</strong> de la costa este de América del Norte se independizaron de Gran Bretaña y protagonizaron una revolución política.</p>
+
+<div class="card">
+  <div class="card-header">
+    <h3>2.1 Las causas del conflicto <span class="page-ref">(pág. 232)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p><strong>Causas</strong> (descontento de los colonos):</p>
+      <ul>
+        <li>No tenían representantes en el Parlamento británico.</li>
+        <li>Dependían de Gran Bretaña en el comercio.</li>
+        <li>No podían ocupar los territorios del oeste, reservados a los británicos.</li>
+        <li>Las ideas de la <strong>Ilustración</strong> les hicieron ver al gobierno británico como <strong>despótico*</strong>.</li>
+      </ul>
+      <p><strong>Chispa</strong>: nuevos impuestos británicos.</p>
+      <ul>
+        <li><strong>Ley del Timbre</strong> (1765): tasa sobre los documentos jurídicos y comerciales.</li>
+        <li><strong>Acta del Té</strong> (1773): daba el monopolio del té a la Compañía Inglesa de las Indias, sin pagar impuestos, y gravaba la importación de papel, vidrio y plomo.</li>
+      </ul>
+      <p>Los colonos no aceptaron impuestos que no habían votado, porque no tenían representantes, y organizaron protestas. La más importante fue el <strong>motín del té</strong> (Boston, 1773): colonos disfrazados de indios tiraron al mar el té de tres buques británicos.</p>
+    </section>
+    <p class="nota">* Despótico: que gobierna de forma abusiva, sin respetar los derechos de la gente.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>2.2 La guerra de la Independencia <span class="page-ref">(pág. 232)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>La dura represión británica llevó a la <strong>guerra de la Independencia</strong> (1775–1783). Los rebeldes formaron un ejército dirigido por <strong>George Washington</strong>.</p>
+      <p>En plena guerra, los representantes de las trece colonias, reunidos en Filadelfia, aprobaron la <strong>Declaración de Independencia</strong> el 4 de julio de 1776.</p>
+      <p>Con ayuda de Francia y España, ganaron en <strong>Yorktown</strong> (1781) y en la <strong>Paz de Versalles</strong> (1783) nacieron los <strong>Estados Unidos de América</strong>.</p>
+    </section>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>2.3 La revolución política y el nuevo Estado <span class="page-ref">(pág. 232)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>Durante la guerra, los colonos hicieron también una <strong>revolución política</strong>: la <strong>Declaración de Independencia</strong> (1776) reconocía la igualdad de todas las personas, los derechos a la vida, la libertad y la felicidad, y la <strong>soberanía nacional</strong> para garantizarlos.</p>
+      <p>Tras la guerra, la <strong>Constitución de 1787</strong>, la primera escrita de la historia, organizó el nuevo Estado con un <strong>sistema liberal</strong>: <strong>república federal</strong>, soberanía nacional y <strong>división de poderes</strong> entre el presidente, el Congreso y el Tribunal Supremo.</p>
+      <p>Demostró que las ideas ilustradas se podían llevar a la práctica; de ahí su enorme influencia en Europa.</p>
+    </section>
+  </div>
+</div>
+
+<h1 id="ep3">3 La Revolución Francesa (1789–1799) <span class="page-ref">(pág. 234)</span></h1>
+
+<div class="card">
+  <div class="card-header">
+    <h3>3.1 Las causas de una revolución histórica <span class="page-ref">(pág. 234)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p><strong>Causas políticas e ideológicas</strong>: la <strong>Ilustración</strong> criticaba el absolutismo desde la segunda mitad del siglo XVIII y la revolución americana había demostrado que se podía derribar.</p>
+      <p><strong>Causas sociales y económicas</strong>: todos los grupos estaban descontentos.</p>
+      <ul>
+        <li><strong>Nobleza y clero</strong>: habían perdido poder por el absolutismo real y, a pesar de su riqueza, muchos tenían dificultades económicas por sus gastos elevados.</li>
+        <li><strong>Burguesía</strong>: no tenía influencia política y el control del rey sobre la economía obstaculizaba sus negocios.</li>
+        <li><strong>Campesinado</strong>: agobiado por los impuestos, apenas podía subsistir.</li>
+        <li><strong>Grupos populares urbanos</strong>: vivían en la miseria.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>3.2 La chispa revolucionaria <span class="page-ref">(pág. 234)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>La chispa, o causa inmediata, fue una <strong>doble crisis económica</strong>:</p>
+      <ul>
+      <li><strong>Crisis alimentaria</strong>: las malas cosechas extendieron el hambre.</li>
+      <li><strong>Crisis financiera</strong>: el Estado estaba endeudado por los gastos militares y de la corte.</li>
+      </ul>
+      <p>La única solución era que los privilegiados pagaran impuestos. Como se negaron, Luis XVI convocó en 1789 los <strong>Estados Generales</strong>, una asamblea de origen medieval que no se reunía desde 1614, formada por representantes de los tres estamentos y la única institución que podía aprobar nuevos impuestos.</p>
+      <p>Antes de la reunión, cada estamento redactó sus <strong>«cuadernos de quejas»</strong> para que sus representantes los presentaran.</p>
+    </section>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>3.3 El inicio de la revolución. La convocatoria de los Estados Generales <span class="page-ref">(pág. 234)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>Las sesiones empezaron el 5 de mayo de 1789 discutiendo la forma de votar: la nobleza y el clero querían un <strong>voto por estamento</strong>, y el tercer estado, más numeroso, el <strong>voto por cabeza</strong>.</p>
+      <p>Como se rechazaron sus peticiones, los representantes del tercer estado se proclamaron <strong>Asamblea Nacional</strong>, es decir, representantes de toda la nación. Luis XVI intentó disolverla sin conseguirlo: los diputados se trasladaron a la sala del <strong>Juego de Pelota</strong> y juraron no disolverse hasta aprobar una constitución.</p>
+      <p>Empezaba así un proceso revolucionario que repercutió en el mundo entero y fue modelo para muchas revoluciones posteriores.</p>
+    </section>
+  </div>
+</div>
+
+<h1 id="ep4">4 La evolución de la Revolución Francesa <span class="page-ref">(págs. 236–237)</span></h1>
+
+<div class="card">
+  <div class="card-header">
+    <h3>4.1 La Asamblea Constituyente (1789–1791) <span class="page-ref">(págs. 236–237)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>El 7 de julio de 1789, la Asamblea Nacional decidió por votación transformarse en <strong>Asamblea Constituyente</strong> para dar a Francia una constitución. Por miedo a que el ejército la disolviera, el pueblo de París asaltó la fortaleza-prisión de la <strong>Bastilla</strong> (14 de julio de 1789) para conseguir armas y defender a sus representantes. Los disturbios se extendieron a otras ciudades y al campo, donde los campesinos atacaron las casas y propiedades de los señores (<strong>«el Gran Miedo»</strong>).</p>
+      <p>Primeras disposiciones:</p>
+      <ul>
+      <li><strong>Abolición del feudalismo</strong>: se eliminaron los derechos señoriales y el <strong>diezmo*</strong> y se nacionalizaron los bienes de la Iglesia.</li>
+      <li><strong>Declaración de los Derechos del Hombre y del Ciudadano</strong> (1789): reconocía la libertad, la propiedad y la igualdad ante la ley.</li>
+      <li><strong>Constitución de 1791</strong>, la primera de Francia: soberanía del pueblo, división de poderes y <strong>sufragio censitario</strong>, es decir, solo votaban los varones con ciertas propiedades.</li>
+      </ul>
+      <p>Así, el absolutismo dejó paso a un <strong>sistema político liberal</strong>.</p>
+    </section>
+    <p class="nota">* Diezmo: impuesto que los campesinos pagaban a la Iglesia, la décima parte de la cosecha.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>4.2 La Asamblea Legislativa (1791–1792) <span class="page-ref">(pág. 236)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>Tras aprobar la Constitución, la Constituyente se disolvió y la sustituyó una <strong>Asamblea Legislativa</strong>. En su corta vida tuvo varios problemas:</p>
+      <ul>
+      <li>La oposición de los nobles exiliados, que conspiraban desde el extranjero.</li>
+      <li>La oposición del rey, que fue detenido cuando intentaba huir del país (1791).</li>
+      <li>La guerra contra Austria y Prusia, que apoyaban a los contrarrevolucionarios por miedo a que la revolución llegara a su territorio.</li>
+      <li>Los enfrentamientos entre revolucionarios moderados, los <strong>girondinos</strong>, y radicales, los <strong>jacobinos</strong>, que agitaban a los <strong><em>sans culottes</em>*</strong>.</li>
+      </ul>
+      <p>Para resolverlos, se eligió una nueva asamblea: la <strong>Convención</strong>.</p>
+    </section>
+    <p class="nota">* Sans culottes: grupos populares formados por trabajadores independientes, pequeños comerciantes y artesanos.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>4.3 La Convención (1792–1795) <span class="page-ref">(págs. 236–237)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p><strong>Etapa girondina</strong>: al principio dominaron los girondinos. Se abolió la monarquía, se proclamó la <strong>República</strong> (1792) y se juzgó y guillotinó a Luis XVI (1793). Por ello, las potencias absolutistas de Europa declararon la guerra a Francia.</p>
+      <p><strong>Etapa jacobina</strong> (1793): el descontento popular por la guerra llevó al poder a los jacobinos. Su líder, <strong>Robespierre</strong>, rechazó la invasión extranjera, aprobó la Constitución de 1793, más democrática, con <strong>sufragio universal masculino</strong>, tomó medidas económicas favorables al pueblo y eliminó a la oposición con el <strong>Terror</strong> y la guillotina. Fue la etapa más sangrienta.</p>
+      <p>Final: asustada, la Convención depuso y guillotinó a Robespierre y sus partidarios. El poder pasó a los diputados de centro, que aprobaron la Constitución de 1795, más moderada y con <strong>sufragio restringido</strong>.</p>
+    </section>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>4.4 El Directorio y el Consulado (1795–1799) <span class="page-ref">(pág. 237)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>Con la Constitución de 1795, el poder ejecutivo pasó a un <strong>Directorio</strong> de cinco miembros, que hizo campañas militares en Italia, Prusia, Austria y Egipto.</p>
+      <p>En ellas destacó el joven general <strong>Napoleón Bonaparte</strong>. Aprovechando su prestigio, dio un <strong>golpe de Estado</strong> y sustituyó el Directorio por un <strong>Consulado</strong> (1799) de tres cónsules. Fue nombrado <strong>primer cónsul</strong> y se hizo con el poder.</p>
+    </section>
+  </div>
+</div>
+
+<h1 id="ep5">5 La Europa napoleónica (1799–1814) <span class="page-ref">(pág. 240)</span></h1>
+
+<div class="card">
+  <div class="card-header">
+    <h3>5.1 Napoleón. Del Consulado al Imperio <span class="page-ref">(pág. 240)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>Como <strong>primer cónsul</strong> (1799–1804), Napoleón consolidó las conquistas de la revolución, pacificó el país e hizo muchas reformas internas.</p>
+      <p><strong>Pacificación del país</strong>: eliminó a la oposición radical, permitió el regreso de la nobleza exiliada y firmó el <strong>concordato*</strong> con la Santa Sede (1801), que reconocía la religión católica a cambio de que la Iglesia no reclamara las tierras que le habían confiscado.</p>
+      <p><strong>Reformas internas</strong>:</p>
+      <ul>
+      <li><strong>Código Civil</strong> (1804): recogía los logros revolucionarios, como la igualdad ante la ley, la libertad, la propiedad y la separación Iglesia-Estado.</li>
+      <li>Libertad económica.</li>
+      <li>Asistencia social pública.</li>
+      <li>Fomento de la instrucción pública.</li>
+      <li>Muchos monumentos en París.</li>
+      </ul>
+      <p>Gracias a su popularidad fue nombrado <strong>cónsul vitalicio</strong> (1802) y <strong>emperador de los franceses</strong> (1804), aprobado por <strong>plebiscito*</strong>.</p>
+    </section>
+    <p class="nota">* Concordato: acuerdo entre un Estado y el papa (la Santa Sede) sobre la Iglesia.<br>* Plebiscito: votación en la que se consulta al pueblo sobre una decisión.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>5.2 El imperio napoleónico (1805–1815) <span class="page-ref">(pág. 240)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>Napoleón quiso extender la revolución creando un gran <strong>imperio europeo</strong> bajo la autoridad de Francia. Entre 1805 y 1810 venció a varias coaliciones europeas en las batallas de Austerlitz, Ulm, Jena, Eylau, Friedland y Wagram, y dominó gran parte de Europa occidental.</p>
+      <p>La única excepción fue Reino Unido, que derrotó a la flota napoleónica en <strong>Trafalgar</strong> (1805) y resistió el <strong>bloqueo económico</strong> que decretó Napoleón (1806).</p>
+      <p>En los países conquistados gobernaron familiares o generales franceses, que difundieron las ideas revolucionarias, promulgaron constituciones, implantaron el <strong>Código Civil</strong> y abolieron los impuestos señoriales y el diezmo*.</p>
+    </section>
+    <p class="nota">* Diezmo: impuesto que los campesinos pagaban a la Iglesia, la décima parte de la cosecha.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>5.3 La caída de Napoleón <span class="page-ref">(pág. 240)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>Muchos países no aceptaron la dominación francesa y surgieron <strong>movimientos nacionalistas</strong> contra ella. Tras el fracaso del Gran Ejército en <strong>Rusia</strong> (1812) y la derrota en <strong>España</strong> (1814), una coalición de Reino Unido, Austria, Prusia y Rusia entró en París. Napoleón fue desterrado a la <strong>isla de Elba</strong> y se restableció la monarquía en Francia con <strong>Luis XVIII</strong>.</p>
+      <p>Al año siguiente escapó y recuperó el poder durante <strong>cien días</strong>, pero los aliados lo derrotaron definitivamente en <strong>Waterloo</strong> (1815) y lo desterraron a la <strong>isla de Santa Elena</strong>, donde murió en 1821.</p>
+    </section>
+  </div>
+</div>
+
+<h1 id="ep6">6 La época de la Restauración <span class="page-ref">(pág. 242)</span></h1>
+<p>Tras la derrota de Napoleón se intentó restaurar el absolutismo. Al final acabaron imponiéndose el <strong>liberalismo</strong> y el <strong>nacionalismo</strong>, dos ideologías nacidas de la Revolución Francesa.</p>
+
+<div class="card">
+  <div class="card-header">
+    <h3>6.1 La vuelta al absolutismo <span class="page-ref">(pág. 242)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>Entre 1814 y 1815, los vencedores de Napoleón (Reino Unido, Austria, Prusia y Rusia) se reunieron en el <strong>Congreso de Viena</strong> con dos objetivos:</p>
+      <ul>
+      <li><strong>Restaurar el Antiguo Régimen</strong>: devolver el trono a los monarcas depuestos por Napoleón.</li>
+      <li><strong>Reconstruir el mapa político de Europa</strong>: Francia volvió a sus límites de 1791 y los vencedores se repartieron territorios. Las nuevas fronteras no tuvieron en cuenta los deseos de algunos pueblos, que quedaron separados o unidos contra su voluntad.</li>
+      </ul>
+      <p>También se acordó celebrar <strong>congresos</strong> periódicos para resolver los conflictos de forma diplomática, y el derecho de <strong>intervención</strong> de las potencias en cualquier país amenazado por una revolución.</p>
+      <p>En 1815 se formaron dos alianzas para mantener el orden: la <strong>Santa Alianza</strong> (Austria, Prusia y Rusia, a la que luego se sumaron otros estados) y la <strong>Cuádruple Alianza</strong> (Austria, Prusia, Rusia y Reino Unido).</p>
+    </section>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>6.2 Las nuevas ideologías <span class="page-ref">(pág. 242)</span></h3>
+    <button class="card-speak" title="Leer en voz alta"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <section>
+      <p>A pesar de los intentos absolutistas, la Restauración no pudo frenar la expansión del <strong>liberalismo</strong> y el <strong>nacionalismo</strong>.</p>
+      <p>El liberalismo defendía la libertad individual, reconociendo derechos a los ciudadanos; la igualdad ante la ley, suprimiendo los privilegios; y los regímenes constitucionales, basados en la soberanía nacional y la división de poderes. Se extendió sobre todo entre los burgueses y las clases populares de las grandes ciudades.</p>
+      <p>El nacionalismo sostenía que el marco fundamental de la vida de las personas es la nación, una comunidad con historia, lengua o cultura comunes. Su objetivo era que cada nación tuviera su propio Estado (<strong>estado nación</strong>), así que las fronteras de las naciones debían coincidir con las de los Estados. Se extendió por territorios sometidos a un poder extranjero, como Grecia, y por los que querían formar un Estado unificado, como Italia y Alemania.</p>
+    </section>
+  </div>
+</div>
+
+</div><!-- /studyContent -->
+
+
+<div id="examView">
+  <div class="ex-warning" id="exVoiceWarning">
+    No se ha encontrado la voz "Microsoft Alvaro Online (Natural)". Abre esta página en <strong>Microsoft Edge</strong>.
+  </div>
+
+  <div class="exam-topic-selector" id="exTopicSelector">
+    <button class="exam-topic-btn active" data-topic="ep1">1</button>
+    <button class="exam-topic-btn active" data-topic="ep2">2</button>
+    <button class="exam-topic-btn active" data-topic="ep3">3</button>
+    <button class="exam-topic-btn active" data-topic="ep4">4</button>
+    <button class="exam-topic-btn active" data-topic="ep5">5</button>
+    <button class="exam-topic-btn active" data-topic="ep6">6</button>
+    <button class="exam-btn-go" id="exBtnStart" title="Empezar">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
+
+  <div class="exam-session" id="exSession">
+    <div class="ex-progress-row">
+      <div class="ex-progress-text" id="exProgressText"></div>
+      <div class="ex-score-live">
+        <span id="exLiveScore">0 / 10</span>
+      </div>
+    </div>
+    <div class="ex-progress-bar"><div class="ex-progress-fill" id="exProgressFill"></div></div>
+
+    <div class="ex-toolbar" id="exToolbar">
+      <button class="ex-icon-btn home" id="exBtnHome" title="Volver al temario">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </button>
+      <div class="ex-toolbar-sep"></div>
+      <button class="ex-icon-btn" id="exBtnMute" title="Silenciar voz">
+        <svg viewBox="0 0 24 24" id="exMuteIcon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </button>
+      <button class="ex-icon-btn" id="exBtnThink" title="Tiempo para pensar (+5s)">
+        <span id="exThinkLabel">15</span>
+      </button>
+      <button class="ex-icon-btn reveal disabled" id="exBtnReveal" title="Mostrar respuesta">
+        <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+      </button>
+      <div class="ex-toolbar-sep"></div>
+      <button class="ex-icon-btn a-correct disabled" id="exBtnCorrect" data-score="correct" title="Lo sabía">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </button>
+      <button class="ex-icon-btn a-partial disabled" id="exBtnPartial" data-score="partial" title="A medias">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="sans-serif">~</text></svg>
+      </button>
+      <button class="ex-icon-btn a-wrong disabled" id="exBtnWrong" data-score="wrong" title="No lo sabía">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+
+    <div class="ex-section-label" id="exSectionLabel"></div>
+
+    <div class="ex-panel ex-panel-q" id="exPanelQ">
+      <div class="ex-panel-header" id="exPanelQHeader">
+        <span>Pregunta</span>
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="ex-panel-body" id="exPanelQBody"></div>
+    </div>
+
+    <div class="ex-panel ex-panel-a" id="exPanelA" style="display:none">
+      <div class="ex-panel-header" id="exPanelAHeader">
+        <span>Respuesta</span>
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="ex-panel-body" id="exPanelABody"></div>
+    </div>
+  </div>
+
+  <div class="ex-results" id="exResults">
+    <h2>Sesión completada</h2>
+    <div class="ex-score-bar-container">
+      <span class="ex-score-label" style="color:#2e7d32">Lo sabía</span>
+      <div class="ex-score-bar"><div class="ex-score-bar-fill correct" id="exBarCorrect" style="width:0"></div></div>
+      <span class="ex-score-pct" id="exPctCorrect">0%</span>
+    </div>
+    <div class="ex-score-bar-container">
+      <span class="ex-score-label" style="color:#b78200">A medias</span>
+      <div class="ex-score-bar"><div class="ex-score-bar-fill partial" id="exBarPartial" style="width:0"></div></div>
+      <span class="ex-score-pct" id="exPctPartial">0%</span>
+    </div>
+    <div class="ex-score-bar-container">
+      <span class="ex-score-label" style="color:#d32f2f">No lo sabía</span>
+      <div class="ex-score-bar"><div class="ex-score-bar-fill wrong" id="exBarWrong" style="width:0"></div></div>
+      <span class="ex-score-pct" id="exPctWrong">0%</span>
+    </div>
+    <div class="ex-results-section" id="exReviewSection" style="display:none">
+      <h3>Debes repasar:</h3>
+      <ul class="ex-review-list" id="exReviewList"></ul>
+    </div>
+    <div class="ex-results-actions">
+      <button class="exam-btn exam-btn-start" id="exBtnRetry">Repetir todo</button>
+      <button class="exam-btn" id="exBtnRetryWeak" style="display:none;background:#e0e0e0;color:#222">Repetir fallos</button>
+      <button class="exam-btn" id="exBtnBackResults" style="background:#555;color:#fff">Volver al temario</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+const QUESTIONS = [
+  { topic: "ep1", section: "1 — Revoluciones burguesas", question: "¿Por qué el Antiguo Régimen acabó con una revolución? ¿Qué es una revolución y por qué se llaman «revoluciones burguesas»?", answer: "Porque las reformas ilustradas no solucionaron los problemas del Antiguo Régimen. Una revolución es un cambio rápido y profundo respecto a una situación precedente. Se llaman revoluciones burguesas porque las protagonizó la burguesía, que fue la gran beneficiada, aunque también participaron y se beneficiaron otros grupos sociales. Empezaron a finales del siglo dieciocho y fueron ante todo revoluciones políticas, aunque influyeron también en otros aspectos de la vida." },
+  { topic: "ep1", section: "1 — Cambios revolucionarios", question: "Las revoluciones burguesas trajeron cambios en cuatro planos. Di qué había antes y qué hubo después en cada uno.", answer: "Político: del absolutismo a un sistema liberal, con derechos de la ciudadanía, soberanía nacional y división de poderes. Económico: de la economía agraria a una economía industrial y urbana gracias a la Revolución Industrial. Social: de la sociedad estamental, basada en el nacimiento y el privilegio, a la sociedad de clases, basada en el mérito y la riqueza, con la burguesía como grupo dominante. Artístico: del Neoclasicismo al Romanticismo y el realismo." },
+  { topic: "ep1", section: "1 — Edad Contemporánea", question: "¿Cuáles fueron las primeras revoluciones y por qué la Revolución Francesa marca un cambio de época?", answer: "Las primeras fueron la de América del Norte, en 1766, y la de Francia, en 1789. Sirvieron de modelo a otros países europeos y americanos. La Revolución Francesa marca el fin de la Edad Moderna y el inicio de la Edad Contemporánea, que llega hasta hoy." },
+
+  { topic: "ep2", section: "2 — Causas", question: "¿Por qué estaban descontentas las trece colonias británicas de América del Norte?", answer: "Porque no tenían representantes en el Parlamento británico, dependían de Gran Bretaña en el comercio y no podían ocupar los territorios del oeste, que estaban reservados a los británicos. Además, las ideas de la Ilustración les hicieron ver al gobierno británico como despótico." },
+  { topic: "ep2", section: "2 — La chispa", question: "¿Qué fue la chispa de la revolución americana? Explica la Ley del Timbre, el Acta del Té y el motín del té.", answer: "Los nuevos impuestos británicos. La Ley del Timbre, de 1765, obligaba a pagar una tasa por los documentos jurídicos y comerciales. El Acta del Té, de 1773, daba el monopolio del té a la Compañía Inglesa de las Indias sin pagar impuestos y gravaba el papel, el vidrio y el plomo. Los colonos no aceptaron impuestos que no habían votado. En el motín del té, en Boston en 1773, colonos disfrazados de indios tiraron al mar el té de tres barcos británicos." },
+  { topic: "ep2", section: "2 — La guerra", question: "Cuenta la guerra de la Independencia de Estados Unidos con sus fechas principales.", answer: "La dura represión británica llevó a la guerra de la Independencia, de 1775 a 1783, con un ejército rebelde dirigido por George Washington. En plena guerra, los representantes de las trece colonias, reunidos en Filadelfia, aprobaron la Declaración de Independencia el 4 de julio de 1776. Con ayuda de Francia y España ganaron en Yorktown, en 1781, y en la Paz de Versalles, en 1783, nacieron los Estados Unidos de América." },
+  { topic: "ep2", section: "2 — El nuevo Estado", question: "¿Por qué se dice que en Estados Unidos hubo una revolución política? Explica la Declaración de Independencia y la Constitución de 1787.", answer: "Durante la guerra, la Declaración de Independencia de 1776 reconocía la igualdad de todas las personas, los derechos a la vida, la libertad y la felicidad, y la soberanía nacional para garantizarlos. Tras la guerra, la Constitución de 1787, la primera escrita de la historia, organizó el nuevo Estado con un sistema liberal: república federal, soberanía nacional y división de poderes entre el presidente, el Congreso y el Tribunal Supremo. Demostró que las ideas ilustradas se podían llevar a la práctica; de ahí su enorme influencia en Europa." },
+
+  { topic: "ep3", section: "3 — Causas", question: "¿Cuáles fueron las causas de la Revolución Francesa? Di por qué estaba descontento cada grupo social.", answer: "Causas políticas e ideológicas: la Ilustración criticaba el absolutismo y la revolución americana había demostrado que se podía derribar. Causas sociales y económicas: la nobleza y el clero habían perdido poder y muchos tenían problemas económicos; la burguesía no tenía influencia política y el control del rey frenaba sus negocios; los campesinos, agobiados por los impuestos, apenas sobrevivían; y los grupos populares de las ciudades vivían en la miseria." },
+  { topic: "ep3", section: "3 — La chispa", question: "¿Cuál fue la chispa de la Revolución Francesa y por qué Luis XVI convocó los Estados Generales?", answer: "Una doble crisis económica: alimentaria, por las malas cosechas y el hambre, y financiera, por la deuda del Estado debida a los gastos militares y de la corte. La única solución era que los privilegiados pagaran impuestos, pero se negaron. Por eso Luis XVI convocó en 1789 los Estados Generales, una asamblea medieval de los tres estamentos que no se reunía desde 1614 y era la única que podía aprobar impuestos nuevos." },
+  { topic: "ep3", section: "3 — Inicio de la revolución", question: "¿Qué pasó en los Estados Generales de 1789 y qué fue el juramento del Juego de Pelota?", answer: "Empezaron el 5 de mayo de 1789 discutiendo cómo votar: la nobleza y el clero querían un voto por estamento y el tercer estado, más numeroso, un voto por cabeza. Al rechazarse su petición, el tercer estado se proclamó Asamblea Nacional, es decir, representantes de toda la nación. Luis XVI intentó disolverla sin conseguirlo: los diputados se trasladaron a la sala del Juego de Pelota y juraron no disolverse hasta aprobar una constitución. Empezaba así un proceso que repercutió en el mundo entero y fue modelo de muchas revoluciones posteriores." },
+
+  { topic: "ep4", section: "4 — Asamblea Constituyente", question: "¿Qué hizo la Asamblea Constituyente entre 1789 y 1791? Incluye la toma de la Bastilla.", answer: "El 7 de julio de 1789 la Asamblea Nacional decidió por votación transformarse en Asamblea Constituyente. Por miedo a que el ejército la disolviera, el 14 de julio el pueblo de París asaltó la Bastilla para conseguir armas, y los disturbios se extendieron a otras ciudades y al campo, el Gran Miedo. La Asamblea abolió el feudalismo, eliminando los derechos señoriales y el diezmo y nacionalizando los bienes de la Iglesia. Aprobó la Declaración de los Derechos del Hombre y del Ciudadano, que reconocía la libertad, la propiedad y la igualdad ante la ley, y la Constitución de 1791, con soberanía del pueblo, división de poderes y sufragio censitario, en el que solo votaban los varones con ciertas propiedades. Así el absolutismo dejó paso a un sistema político liberal." },
+  { topic: "ep4", section: "4 — Asamblea Legislativa", question: "¿Qué problemas tuvo la Asamblea Legislativa? ¿Quiénes eran los girondinos, los jacobinos y los sans culottes?", answer: "La oposición de los nobles exiliados, que conspiraban desde el extranjero; la oposición del rey, detenido cuando intentaba huir en 1791; la guerra contra Austria y Prusia, que apoyaban a los contrarrevolucionarios por miedo a que la revolución llegara a su territorio; y los enfrentamientos entre los girondinos, revolucionarios moderados, y los jacobinos, radicales. Los sans culottes eran grupos populares de trabajadores independientes, pequeños comerciantes y artesanos, a los que agitaban los jacobinos. Para resolver estos problemas se eligió la Convención." },
+  { topic: "ep4", section: "4 — La Convención", question: "Explica las etapas de la Convención, de 1792 a 1795.", answer: "Primero dominaron los girondinos: se abolió la monarquía, se proclamó la República en 1792 y se guillotinó a Luis XVI en 1793, por lo que las potencias absolutistas declararon la guerra a Francia. El descontento popular por la guerra llevó al poder a los jacobinos en 1793. Su líder, Robespierre, rechazó la invasión, aprobó la Constitución de 1793 con sufragio universal masculino, tomó medidas favorables al pueblo y eliminó a la oposición con el Terror, la etapa más sangrienta. Al final, asustada, la Convención guillotinó a Robespierre y los diputados de centro aprobaron la Constitución de 1795, más moderada y con sufragio restringido." },
+  { topic: "ep4", section: "4 — Directorio y Consulado", question: "¿Qué fue el Directorio y cómo llegó Napoleón al poder?", answer: "El Directorio era un poder ejecutivo de cinco miembros creado en 1795, que hizo campañas militares en Italia, Prusia, Austria y Egipto. En ellas destacó el joven general Napoleón Bonaparte, que aprovechó su prestigio para dar un golpe de Estado en 1799 y sustituir el Directorio por un Consulado de tres cónsules. Fue nombrado primer cónsul y se hizo con el poder." },
+
+  { topic: "ep5", section: "5 — Consulado", question: "¿Cómo pacificó Napoleón Francia como primer cónsul y qué reformas hizo?", answer: "Como primer cónsul, de 1799 a 1804, consolidó las conquistas de la revolución. Para pacificar el país eliminó a la oposición radical, permitió el regreso de la nobleza exiliada y firmó el concordato con la Santa Sede en 1801, que reconocía la religión católica a cambio de que la Iglesia no reclamara sus tierras confiscadas. Sus reformas fueron el Código Civil de 1804, con igualdad ante la ley, libertad, propiedad y separación entre Iglesia y Estado; la libertad económica; la asistencia social pública; el fomento de la instrucción pública; y muchos monumentos en París." },
+  { topic: "ep5", section: "5 — Imperio", question: "¿Cómo llegó Napoleón a emperador y cómo construyó su imperio?", answer: "Gracias a su popularidad fue nombrado cónsul vitalicio en 1802 y emperador de los franceses en 1804, aprobado por plebiscito. Quiso extender la revolución con un gran imperio europeo: entre 1805 y 1810 venció a varias coaliciones en Austerlitz, Ulm, Jena, Eylau, Friedland y Wagram y dominó gran parte de Europa occidental. La única excepción fue Reino Unido, que ganó en Trafalgar en 1805 y resistió el bloqueo económico que decretó Napoleón en 1806. En los países conquistados gobernaron familiares o generales franceses, que difundieron las ideas revolucionarias, promulgaron constituciones, implantaron el Código Civil y abolieron los impuestos señoriales y el diezmo." },
+  { topic: "ep5", section: "5 — Caída", question: "¿Por qué cayó Napoleón? Cuenta cómo terminó.", answer: "La dominación francesa provocó movimientos nacionalistas en contra. Tras el fracaso en Rusia en 1812 y la derrota en España en 1814, una coalición de Reino Unido, Austria, Prusia y Rusia entró en París. Napoleón fue desterrado a la isla de Elba y volvió la monarquía con Luis XVIII. Al año siguiente escapó y gobernó cien días, pero fue derrotado en Waterloo en 1815 y desterrado a Santa Elena, donde murió en 1821." },
+
+  { topic: "ep6", section: "6 — Congreso de Viena", question: "¿Quiénes se reunieron en el Congreso de Viena y qué objetivos tenían?", answer: "Entre 1814 y 1815 se reunieron los vencedores de Napoleón: Reino Unido, Austria, Prusia y Rusia. Tenían dos objetivos: restaurar el Antiguo Régimen devolviendo el trono a los reyes depuestos, y reconstruir el mapa de Europa, devolviendo a Francia a sus límites de 1791 y repartiéndose territorios sin tener en cuenta los deseos de algunos pueblos." },
+  { topic: "ep6", section: "6 — Congresos y alianzas", question: "¿Qué más se acordó en el Congreso de Viena y qué alianzas se formaron en 1815?", answer: "Se acordó celebrar congresos periódicos para resolver de forma diplomática las disputas entre países, y el derecho de intervención de las potencias en cualquier país amenazado por una revolución. En 1815 se formaron dos alianzas para mantener el orden: la Santa Alianza, de Austria, Prusia y Rusia, a la que luego se sumaron otros estados, y la Cuádruple Alianza, de Austria, Prusia, Rusia y Reino Unido." },
+  { topic: "ep6", section: "6 — Liberalismo", question: "¿Qué defendía el liberalismo y entre quiénes se extendió?", answer: "Defendía la libertad individual, reconociendo derechos a los ciudadanos; la igualdad ante la ley, suprimiendo los privilegios; y regímenes constitucionales basados en la soberanía nacional y la división de poderes. Se extendió sobre todo entre los burgueses y las clases populares de las grandes ciudades." },
+  { topic: "ep6", section: "6 — Nacionalismo", question: "¿Qué es el nacionalismo, qué buscaba y dónde se extendió?", answer: "Sostiene que el marco fundamental de la vida es la nación, una comunidad con historia, lengua o cultura comunes. Buscaba que cada nación tuviera su propio Estado, el estado nación, así que las fronteras de las naciones debían coincidir con las de los Estados. Se extendió por territorios sometidos a un poder extranjero, como Grecia, y por los que querían unificarse, como Italia y Alemania." }
+];
+
+const studyContent = document.getElementById('studyContent');
+const topBar = document.getElementById('topBar');
+const examView = document.getElementById('examView');
+
+// Exam state
+let exQuestions = [];
+let exIndex = 0;
+let exRunning = false;
+let exThinkTimer = null;
+let exAssessResolve = null;
+let exRevealResolve = null;
+let exRevealed = false;
+let exResults = [];
+let exCountingDown = false;
+let exCountdownRem = 0;
+const exThinkCycle = [15, 20, 25, 30];
+let exThinkIdx = 0;
+let exMuted = false;
+
+// DOM
+const exBtnStart = document.getElementById('exBtnStart');
+const exSession = document.getElementById('exSession');
+const exBtnThink = document.getElementById('exBtnThink');
+const exThinkLabel = document.getElementById('exThinkLabel');
+const exBtnMute = document.getElementById('exBtnMute');
+const exMuteIcon = document.getElementById('exMuteIcon');
+const exBtnReveal = document.getElementById('exBtnReveal');
+const exBtnCorrect = document.getElementById('exBtnCorrect');
+const exBtnPartial = document.getElementById('exBtnPartial');
+const exBtnWrong = document.getElementById('exBtnWrong');
+const exBtnHome = document.getElementById('exBtnHome');
+const exProgressText = document.getElementById('exProgressText');
+const exProgressFill = document.getElementById('exProgressFill');
+const exSectionLabel = document.getElementById('exSectionLabel');
+const exPanelQ = document.getElementById('exPanelQ');
+const exPanelQBody = document.getElementById('exPanelQBody');
+const exPanelA = document.getElementById('exPanelA');
+const exPanelABody = document.getElementById('exPanelABody');
+const exResultsDiv = document.getElementById('exResults');
+const exTopicSelector = document.getElementById('exTopicSelector');
+const exVoiceWarning = document.getElementById('exVoiceWarning');
+
+function exSetToolbar(state) {
+  exBtnReveal.classList.toggle('disabled', state !== 'thinking' && state !== 'speaking-q');
+  exBtnCorrect.classList.toggle('disabled', state !== 'assessing');
+  exBtnPartial.classList.toggle('disabled', state !== 'assessing');
+  exBtnWrong.classList.toggle('disabled', state === 'idle');
+  exBtnThink.classList.toggle('counting', state === 'thinking');
+}
+
+// Enter exam mode
+document.getElementById('btnExamMode').addEventListener('click', () => {
+  studyContent.classList.add('hidden');
+  topBar.style.display = 'none';
+  examView.classList.add('active');
+});
+
+// Back to study
+function backToStudy() {
+  if (exRunning) exStopSession();
+  examView.classList.remove('active');
+  exResultsDiv.classList.remove('active');
+  exTopicSelector.style.display = '';
+  studyContent.classList.remove('hidden');
+  topBar.style.display = '';
+}
+
+exBtnHome.addEventListener('click', backToStudy);
+document.getElementById('exBtnBackResults').addEventListener('click', backToStudy);
+
+// Panel toggle
+document.getElementById('exPanelQHeader').addEventListener('click', () => exPanelQ.classList.toggle('collapsed'));
+document.getElementById('exPanelAHeader').addEventListener('click', () => exPanelA.classList.toggle('collapsed'));
+
+// Mute
+exBtnMute.addEventListener('click', (e) => {
+  e.stopPropagation();
+  exMuted = !exMuted;
+  exBtnMute.classList.toggle('muted', exMuted);
+  exMuteIcon.innerHTML = exMuted
+    ? '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>'
+    : '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+  if (exMuted) speechSynthesis.cancel();
+});
+
+// Timer
+exBtnThink.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (exCountingDown) {
+    exCountdownRem = Math.min(exCountdownRem + 5, 30);
+    exThinkLabel.textContent = exCountdownRem;
+  } else {
+    exThinkIdx = (exThinkIdx + 1) % exThinkCycle.length;
+    exThinkLabel.textContent = exThinkCycle[exThinkIdx];
+  }
+});
+
+// Reveal
+exBtnReveal.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (exBtnReveal.classList.contains('disabled')) return;
+  exRevealed = true;
+  speechSynthesis.cancel();
+  if (exThinkTimer) { clearInterval(exThinkTimer); exThinkTimer = null; exCountingDown = false; }
+  if (exRevealResolve) { exRevealResolve(); exRevealResolve = null; }
+});
+
+// Assessment: correct and partial
+[exBtnCorrect, exBtnPartial].forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (btn.classList.contains('disabled')) return;
+    if (exAssessResolve) { exAssessResolve(btn.dataset.score); exAssessResolve = null; }
+  });
+});
+
+// Wrong = skip+wrong
+exBtnWrong.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (exBtnWrong.classList.contains('disabled')) return;
+  if (exAssessResolve) {
+    exAssessResolve('wrong');
+    exAssessResolve = null;
+  } else {
+    exRevealed = true;
+    speechSynthesis.cancel();
+    if (exThinkTimer) { clearInterval(exThinkTimer); exThinkTimer = null; exCountingDown = false; }
+    exResults.push({ question: exQuestions[exIndex], score: 'wrong' });
+    exUpdateScore();
+    if (exRevealResolve) { exRevealResolve(); exRevealResolve = null; }
+  }
+});
+
+// Topic buttons
+document.querySelectorAll('.exam-topic-btn').forEach(btn => {
+  btn.addEventListener('click', () => btn.classList.toggle('active'));
+});
+
+// Voice
+let exVoices = [];
+let exAlvaroVoice = null;
+function exLoadVoices() {
+  exVoices = speechSynthesis.getVoices();
+  exAlvaroVoice = exVoices.find(v => v.name.includes('Alvaro') && v.name.includes('Online'));
+  if (!exAlvaroVoice) exAlvaroVoice = exVoices.find(v => v.name.includes('Alvaro'));
+  if (!exAlvaroVoice) exAlvaroVoice = exVoices.find(v => v.lang.startsWith('es'));
+  if (!exAlvaroVoice) exVoiceWarning.classList.add('active');
+  else exVoiceWarning.classList.remove('active');
+}
+speechSynthesis.onvoiceschanged = exLoadVoices;
+exLoadVoices();
+
+function exSpeak(text) {
+  return new Promise((resolve) => {
+    if (exMuted) { resolve(); return; }
+    speechSynthesis.cancel();
+    exRevealResolve = resolve;
+    const u = new SpeechSynthesisUtterance(text);
+    if (exAlvaroVoice) u.voice = exAlvaroVoice;
+    u.rate = 1; u.pitch = 1; u.lang = 'es-ES';
+    const ka = setInterval(() => { if (speechSynthesis.paused) speechSynthesis.resume(); }, 3000);
+    u.onend = () => { clearInterval(ka); exRevealResolve = null; resolve(); };
+    u.onerror = () => { clearInterval(ka); exRevealResolve = null; resolve(); };
+    speechSynthesis.speak(u);
+  });
+}
+
+function exFormat(text) {
+  const parts = text.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+[\s\w]*:)/);
+  if (parts.length > 1) {
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    return '<ul>' + parts.map(p => `<li>${esc(p.trim())}</li>`).join('') + '</ul>';
+  }
+  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+}
+
+function exCountdown(seconds) {
+  return new Promise((resolve) => {
+    exCountdownRem = seconds;
+    exCountingDown = true;
+    exSetToolbar('thinking');
+    exThinkLabel.textContent = exCountdownRem;
+    exRevealResolve = resolve;
+    exThinkTimer = setInterval(() => {
+      exCountdownRem--;
+      exThinkLabel.textContent = exCountdownRem;
+      if (exCountdownRem <= 0) {
+        clearInterval(exThinkTimer);
+        exThinkTimer = null;
+        exCountingDown = false;
+        exThinkLabel.textContent = exThinkCycle[exThinkIdx];
+        exRevealResolve = null;
+        resolve();
+      }
+    }, 1000);
+  });
+}
+
+function exCalcScore() {
+  let pts = 0;
+  exResults.forEach(r => { if (r.score === 'correct') pts += 1; else if (r.score === 'partial') pts += 0.5; });
+  return pts;
+}
+
+function exUpdateScore() {
+  const pts = exCalcScore();
+  const total = exQuestions.length;
+  const nota = total > 0 ? ((pts / total) * 10).toFixed(1) : '0';
+  document.getElementById('exLiveScore').textContent = nota.replace('.0', '') + ' / 10';
+}
+
+function exUpdateProgress() {
+  const total = exQuestions.length;
+  exProgressText.textContent = `Pregunta ${exIndex + 1} de ${total}`;
+  exProgressFill.style.width = ((exIndex / total) * 100) + '%';
+}
+
+function exShowQuestion(q) {
+  exSectionLabel.textContent = q.section + (q.optional ? ' · ampliación' : '');
+  exPanelQ.classList.remove('collapsed');
+  exPanelQ.style.display = '';
+  exPanelQBody.innerHTML = exFormat(q.question);
+  exPanelA.style.display = 'none';
+  exPanelA.classList.add('collapsed');
+  exPanelABody.innerHTML = '';
+}
+
+function exShowAnswer(q) {
+  exPanelA.style.display = '';
+  exPanelA.classList.remove('collapsed');
+  exPanelABody.innerHTML = exFormat(q.answer);
+  exPanelQ.classList.add('collapsed');
+}
+
+async function exRunQuestion(q) {
+  if (!exRunning) return;
+  exUpdateProgress();
+  exRevealed = false;
+
+  exShowQuestion(q);
+  exSetToolbar('speaking-q');
+  await exSpeak(q.question);
+  if (!exRunning) return;
+
+  if (!exRevealed) {
+    await exCountdown(exThinkCycle[exThinkIdx]);
+    exCountingDown = false;
+    exThinkLabel.textContent = exThinkCycle[exThinkIdx];
+    if (!exRunning) return;
+  }
+
+  const skipped = exResults.some(r => r.question === q);
+  if (skipped) { exRevealed = false; return; }
+
+  exShowAnswer(q);
+  exRevealed = false;
+  exSetToolbar('speaking-q');
+  await exSpeak(q.answer);
+  if (!exRunning) return;
+
+  if (exResults.some(r => r.question === q)) return;
+
+  exSetToolbar('assessing');
+  const score = await new Promise(resolve => { exAssessResolve = resolve; });
+  exSetToolbar('idle');
+  if (!exRunning) return;
+  exResults.push({ question: q, score });
+  exUpdateScore();
+
+  await new Promise(r => setTimeout(r, 500));
+}
+
+function exShowResults() {
+  exSession.classList.remove('active');
+  exResultsDiv.classList.add('active');
+  exTopicSelector.style.display = 'none';
+
+  const total = exResults.length;
+  const correct = exResults.filter(r => r.score === 'correct').length;
+  const partial = exResults.filter(r => r.score === 'partial').length;
+  const wrong = exResults.filter(r => r.score === 'wrong').length;
+
+  document.getElementById('exBarCorrect').style.width = ((correct / total) * 100) + '%';
+  document.getElementById('exBarPartial').style.width = ((partial / total) * 100) + '%';
+  document.getElementById('exBarWrong').style.width = ((wrong / total) * 100) + '%';
+  document.getElementById('exPctCorrect').textContent = Math.round((correct / total) * 100) + '%';
+  document.getElementById('exPctPartial').textContent = Math.round((partial / total) * 100) + '%';
+  document.getElementById('exPctWrong').textContent = Math.round((wrong / total) * 100) + '%';
+
+  const weak = exResults.filter(r => r.score !== 'correct');
+  const reviewSection = document.getElementById('exReviewSection');
+  const reviewList = document.getElementById('exReviewList');
+  const btnRetryWeak = document.getElementById('exBtnRetryWeak');
+  reviewList.innerHTML = '';
+
+  if (weak.length > 0) {
+    reviewSection.style.display = 'block';
+    btnRetryWeak.style.display = 'inline-block';
+    weak.forEach(r => {
+      const li = document.createElement('li');
+      li.className = 'ex-review-item ' + r.score;
+      li.innerHTML = `
+        <div class="ex-review-item-section">${r.question.section}</div>
+        <div class="ex-review-item-q">${r.question.question}</div>
+        <div class="ex-review-item-a">${r.question.answer}</div>
+      `;
+      reviewList.appendChild(li);
+    });
+  } else {
+    reviewSection.style.display = 'none';
+    btnRetryWeak.style.display = 'none';
+  }
+}
+
+async function exStartSession(questionsOverride) {
+  const topics = Array.from(document.querySelectorAll('.exam-topic-btn.active')).map(b => b.dataset.topic);
+  if (!questionsOverride && topics.length === 0) {
+    alert('Selecciona al menos un epígrafe.');
+    return;
+  }
+
+  exQuestions = questionsOverride || QUESTIONS.filter(q => topics.includes(q.topic) && (!q.optional || (document.getElementById('exOptToggle')||{classList:{contains:()=>false}}).classList.contains('active')));
+  for (let i = exQuestions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [exQuestions[i], exQuestions[j]] = [exQuestions[j], exQuestions[i]];
+  }
+
+  exIndex = 0;
+  exResults = [];
+  exUpdateScore();
+  exRunning = true;
+  exSession.classList.add('active');
+  exResultsDiv.classList.remove('active');
+  exTopicSelector.style.display = 'none';
+  exBtnStart.style.display = 'none';
+
+  for (exIndex = 0; exIndex < exQuestions.length; exIndex++) {
+    if (!exRunning) break;
+    await exRunQuestion(exQuestions[exIndex]);
+  }
+
+  if (exRunning) {
+    exRunning = false;
+    exProgressFill.style.width = '100%';
+    exShowResults();
+  }
+  exBtnStart.style.display = '';
+}
+
+function exCleanup() {
+  if (exThinkTimer) { clearInterval(exThinkTimer); exThinkTimer = null; }
+  exCountingDown = false;
+  exBtnThink.classList.remove('counting');
+  exThinkLabel.textContent = exThinkCycle[exThinkIdx];
+  exRevealResolve = null;
+}
+
+function exStopSession() {
+  exRunning = false;
+  speechSynthesis.cancel();
+  exCleanup();
+  exAssessResolve = null;
+  exSetToolbar('idle');
+  exSession.classList.remove('active');
+  exTopicSelector.style.display = '';
+  exBtnStart.style.display = '';
+}
+
+exBtnStart.addEventListener('click', () => exStartSession());
+
+document.getElementById('exBtnRetry').addEventListener('click', () => {
+  exResultsDiv.classList.remove('active');
+  exTopicSelector.style.display = '';
+  exBtnStart.style.display = '';
+});
+document.getElementById('exBtnRetryWeak').addEventListener('click', () => {
+  const weak = exResults.filter(r => r.score !== 'correct').map(r => r.question);
+  exResultsDiv.classList.remove('active');
+  exStartSession(weak);
+});
+// Card TTS — read aloud per section
+let cardSpeakingBtn = null;
+document.querySelectorAll('.card-speak').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (cardSpeakingBtn === btn) {
+      speechSynthesis.cancel();
+      btn.classList.remove('speaking');
+      cardSpeakingBtn = null;
+      return;
+    }
+    if (cardSpeakingBtn) {
+      speechSynthesis.cancel();
+      cardSpeakingBtn.classList.remove('speaking');
+    }
+    const card = btn.closest('.card');
+    const title = card.querySelector('h3').innerText;
+    const bodyEl = card.querySelector('.card-body');
+    let text = title + '. ';
+    bodyEl.childNodes.forEach(node => {
+      if (node.nodeType === 3) { text += node.textContent; return; }
+      if (!(node instanceof Element)) return;
+      const tables = node.querySelectorAll('table.study-table');
+      if (tables.length === 0) { text += node.innerText + ' '; return; }
+      const clone = node.cloneNode(true);
+      clone.querySelectorAll('table.study-table').forEach(t => t.remove());
+      const before = clone.innerText.trim();
+      if (before) text += before + ' ';
+      tables.forEach(tbl => {
+        const ths = [...tbl.querySelectorAll('tr:first-child th')].map(th => th.innerText.trim());
+        tbl.querySelectorAll('tr').forEach((tr, i) => {
+          if (i === 0) return;
+          const cells = tr.querySelectorAll('td');
+          cells.forEach((td, j) => {
+            if (ths[j]) text += ths[j] + ': ' + td.innerText.trim() + '. ';
+            else text += td.innerText.trim() + '. ';
+          });
+        });
+      });
+    });
+    btn.classList.add('speaking');
+    cardSpeakingBtn = btn;
+    const u = new SpeechSynthesisUtterance(text);
+    if (exAlvaroVoice) u.voice = exAlvaroVoice;
+    u.rate = 1; u.pitch = 1; u.lang = 'es-ES';
+    const ka = setInterval(() => { if (speechSynthesis.paused) speechSynthesis.resume(); }, 3000);
+    u.onend = () => { clearInterval(ka); btn.classList.remove('speaking'); cardSpeakingBtn = null; };
+    u.onerror = () => { clearInterval(ka); btn.classList.remove('speaking'); cardSpeakingBtn = null; };
+    speechSynthesis.speak(u);
+  });
+});
+
+// Dark mode
+const btnTheme = document.getElementById('btnThemeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const sunPath = 'M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z';
+const moonPath = 'M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z';
+
+if (localStorage.getItem('darkMode') === 'true') {
+  document.body.classList.add('dark');
+  themeIcon.innerHTML = '<path d="' + sunPath + '"/>';
+}
+btnTheme.addEventListener('click', () => {
+  const isDark = document.body.classList.toggle('dark');
+  localStorage.setItem('darkMode', isDark);
+  themeIcon.innerHTML = '<path d="' + (isDark ? sunPath : moonPath) + '"/>';
+});
+
+// Back to top
+const btnTop = document.getElementById('btnTop');
+window.addEventListener('scroll', () => {
+  btnTop.classList.toggle('visible', window.scrollY > 300);
+});
+btnTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+})();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+
+</body>
+</html>

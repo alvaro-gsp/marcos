@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.º ESO · Geografía e Historia — Procesos revolucionarios, Napoleón y Restauración</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>3.º ESO · Geografía e Historia</h1>
+      <p>Temario del libro (págs. 230–242)</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="toggleAllBtn">Mostrar todas las respuestas</button>
+      <button type="button" class="primary" id="printBtn">Imprimir / Guardar PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1 Los procesos revolucionarios <span class="page-ref">(pág. 230)</span></h2>
+
+      <h3>1.1 Las revoluciones burguesas y el final del Antiguo Régimen <span class="page-ref">(pág. 230)</span></h3>
+      <ul>
+        <li>Las reformas ilustradas no solucionaron los problemas del Antiguo Régimen; por eso su final llegó mediante la <strong>revolución</strong> (cambio rápido y profundo respecto a una situación precedente).</li>
+        <li>Comenzaron a finales del siglo XVIII y se denominan <strong>«revoluciones burguesas»</strong> porque la burguesía las protagonizó y fue la gran beneficiada, aunque también participaron otros grupos sociales.</li>
+        <li>Fueron ante todo revoluciones políticas, pero influyeron también en otros ámbitos de la vida.</li>
+      </ul>
+
+      <h3>1.2 Los cambios revolucionarios <span class="page-ref">(pág. 230)</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Ámbito</th><th>Antes (Antiguo Régimen)</th><th>Después</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Política</td><td>Absolutismo</td><td>Sistema político liberal: respeto a derechos de la ciudadanía, soberanía nacional y división de poderes</td></tr>
+            <tr><td>Economía</td><td>Predominio de la economía agraria</td><td>Nueva economía industrial y urbana (Revolución Industrial)</td></tr>
+            <tr><td>Sociedad</td><td>Sociedad estamental (nacimiento y privilegio)</td><td>Sociedad de clases (valía y mérito personal medidos por la riqueza; burguesía dominante)</td></tr>
+            <tr><td>Arte</td><td>Neoclasicismo</td><td>Romanticismo y realismo (camino a las vanguardias artísticas)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Las primeras revoluciones políticas con estos objetivos tuvieron lugar en América del Norte (1766 en el texto del libro) y en Francia (<strong>1789</strong>). Ambas sirvieron de modelo en Europa y América.</li>
+        <li>La repercusión de la Revolución Francesa marca el fin de la Edad Moderna y el inicio de la <strong>Edad Contemporánea</strong>.</li>
+      </ul>
+      <div class="callout-warn"><strong>Ojo al examen:</strong> En el epígrafe 1.2 aparece «1766» para América del Norte, mientras que el motín del té es de 1773 y la guerra de la Independencia abarca de 1775 a 1783. Conviene revisarlo con el profesor.</div>
+    </section>
+
+    <section class="card">
+      <h2>2 La revolución de Estados Unidos <span class="page-ref">(pág. 232)</span></h2>
+
+      <h3>2.1 Las causas del conflicto <span class="page-ref">(pág. 232)</span></h3>
+      <ul>
+        <li>Descontento de las trece colonias británicas: carecían de representantes en el Parlamento británico, dependían de Gran Bretaña en el comercio y no podían ocupar las tierras situadas al oeste (reservadas a los británicos). La <strong>Ilustración</strong> llevó a considerar despótico al gobierno británico.</li>
+        <li><strong>Chispa del conflicto</strong>: nuevos impuestos como la <strong>Ley del Timbre (1765)</strong> (tasa sobre documentos jurídicos y comerciales) y el <strong>Acta del Té (1773)</strong> (monopolio a la Compañía Inglesa de las Indias, exenta de impuestos, y tasas a papel, vidrio y plomo).</li>
+        <li>Las colonias rechazaron estas cargas al no haberlas votado y organizaron protestas; la principal fue el <strong>motín del té (1773)</strong> en Boston (colonos disfrazados de indios arrojaron al mar el té de tres buques británicos).</li>
+      </ul>
+
+      <h3>2.2 La guerra de la Independencia <span class="page-ref">(pág. 232)</span></h3>
+      <ul>
+        <li>La represión británica desembocó en la <strong>guerra de la Independencia (1775–1783)</strong>, con un ejército rebelde dirigido por <strong>George Washington</strong>.</li>
+        <li>En plena guerra, los representantes de las trece colonias reunidos en Filadelfia aprobaron la <strong>Declaración de Independencia el 4 de julio de 1776</strong>.</li>
+        <li>Con el apoyo francés y español, los británicos fueron derrotados en <strong>Yorktown (1781)</strong> y reconocieron la independencia en la <strong>Paz de Versalles (1783)</strong>. Nacían los Estados Unidos de América.</li>
+      </ul>
+
+      <h3>2.3 La revolución política y el nuevo Estado <span class="page-ref">(pág. 232)</span></h3>
+      <ul>
+        <li>La <strong>Declaración de Independencia de 1776</strong> reconocía la igualdad de todas las personas, los derechos a la vida, a la libertad y a la felicidad, y la soberanía nacional.</li>
+        <li>La <strong>Constitución de 1787</strong> (primera escrita de la historia) organizó el nuevo Estado como una <strong>república federal</strong> con soberanía nacional y división de poderes (presidente, Congreso y Tribunal Supremo).</li>
+        <li>Demostró que era posible aplicar las ideas ilustradas en la práctica, por lo que influyó enormemente en Europa.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3 La Revolución Francesa (1789–1799) <span class="page-ref">(pág. 234)</span></h2>
+
+      <h3>3.1 Las causas de una revolución histórica <span class="page-ref">(pág. 234)</span></h3>
+      <ul>
+        <li><strong>Políticas e ideológicas</strong>: crítica de la Ilustración al absolutismo y ejemplo de la revolución americana.</li>
+        <li><strong>Sociales y económicas</strong>: descontento de todos los grupos. La nobleza y el clero habían perdido poder por el absolutismo real y muchos tenían dificultades económicas; la burguesía carecía de influencia política y veía obstaculizados sus negocios; el campesinado estaba agobiado por los impuestos y los grupos populares urbanos vivían en la miseria.</li>
+      </ul>
+
+      <h3>3.2 La chispa revolucionaria <span class="page-ref">(pág. 234)</span></h3>
+      <ul>
+        <li>Doble crisis económica: una <strong>crisis alimentaria</strong> (malas cosechas y hambre) y una <strong>crisis financiera</strong> (endeudamiento del Estado por gastos militares y de la corte).</li>
+        <li>La única solución era que los privilegiados pagasen impuestos. Ante su negativa, <strong>Luis XVI</strong> convocó en 1789 a los <strong>Estados Generales</strong> (asamblea medieval sin reunirse desde 1614, única institución capaz de aprobar nuevos impuestos).</li>
+        <li>Antes de la reunión, cada estamento redactó sus <strong>«cuadernos de quejas»</strong>.</li>
+      </ul>
+
+      <h3>3.3 El inicio de la revolución. La convocatoria de los Estados Generales <span class="page-ref">(pág. 234)</span></h3>
+      <ul>
+        <li>Las sesiones empezaron el <strong>5 de mayo de 1789</strong> con la discusión sobre el voto: nobleza y clero pedían un voto por estamento; el tercer estado, más numeroso, exigía el <strong>voto por cabeza</strong>.</li>
+        <li>Al rechazarse sus peticiones, el tercer estado se proclamó <strong>Asamblea Nacional</strong> (representantes de toda la nación).</li>
+        <li>Cuando Luis XVI intentó disolverla, se trasladaron a la sala del <strong>Juego de Pelota</strong> y juraron no disolverse hasta aprobar una constitución.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4 La evolución de la Revolución Francesa <span class="page-ref">(págs. 236–237)</span></h2>
+
+      <h3>4.1 La Asamblea Constituyente (1789–1791) <span class="page-ref">(pág. 236)</span></h3>
+      <ul>
+        <li>El <strong>7 de julio de 1789</strong>, la Asamblea Nacional se transformó en <strong>Asamblea Constituyente</strong> para dar una constitución a Francia.</li>
+        <li>Ante el temor de que el ejército real la disolviese, el pueblo de París asaltó la fortaleza-prisión de la <strong>Bastilla el 14 de julio de 1789</strong> para hacerse con sus armas. Los disturbios se extendieron a ciudades y al campo («El Gran Miedo», pág. 237).</li>
+        <li><strong>Disposiciones principales</strong>: abolición del feudalismo (eliminación de derechos señoriales y diezmo, nacionalización de bienes de la Iglesia); <strong>Declaración de Derechos del Hombre y del Ciudadano (1789)</strong> (libertad, propiedad e igualdad ante la ley); y <strong>Constitución de 1791</strong> (soberanía nacional, división de poderes y <strong>sufragio censitario</strong>).</li>
+      </ul>
+
+      <h3>4.2 La Asamblea Legislativa (1791–1792) <span class="page-ref">(pág. 236)</span></h3>
+      <ul>
+        <li>Sustituyó a la Constituyente tras aprobarse la Constitución.</li>
+        <li><strong>Problemas</strong>: oposición de los nobles exiliados; intento de huida del rey (1791); guerra contra Austria y Prusia; y enfrentamientos entre <strong>girondinos</strong> (moderados) y <strong>jacobinos</strong> (radicales, que agitaban a los <em>sans culottes</em>). Para resolverlos se nombró una nueva asamblea: la Convención.</li>
+      </ul>
+
+      <h3>4.3 La Convención (1792–1795) <span class="page-ref">(págs. 236–237)</span></h3>
+      <ul>
+        <li><strong>Etapa girondina</strong>: abolición de la monarquía, proclamación de la <strong>República (1792)</strong> y proceso y ejecución en la guillotina de <strong>Luis XVI (1793)</strong>. Las potencias absolutistas declararon la guerra a Francia.</li>
+        <li><strong>Etapa jacobina (1793)</strong>: liderada por <strong>Robespierre</strong>; rechazó la invasión extranjera, promulgó la constitución de 1793 (<strong>sufragio universal masculino</strong>), dictó medidas económicas favorables al pueblo y eliminó a la oposición con el Terror y la guillotina (etapa más sangrienta).</li>
+        <li>La Convención depuso y guillotinó a Robespierre y sus partidarios; diputados de centro aprobaron la <strong>Constitución de 1795</strong> (más moderada y con sufragio restringido) (pág. 237).</li>
+      </ul>
+
+      <h3>4.4 El Directorio y el Consulado (1795–1799) <span class="page-ref">(pág. 237)</span></h3>
+      <ul>
+        <li>El poder ejecutivo recayó en un <strong>Directorio</strong> de cinco miembros (1795), que lanzó campañas militares en Italia, Prusia, Austria y Egipto.</li>
+        <li>Destacó el general <strong>Napoleón Bonaparte</strong>, quien dio un golpe de Estado y sustituyó el Directorio por un <strong>Consulado (1799)</strong> de tres cónsules, siendo nombrado primer cónsul.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5 La Europa napoleónica (1799–1814) <span class="page-ref">(pág. 240)</span></h2>
+
+      <h3>5.1 Napoleón. Del Consulado al Imperio <span class="page-ref">(pág. 240)</span></h3>
+      <ul>
+        <li><strong>Pacificación del país</strong>: eliminó a la oposición radical, permitió el regreso de la nobleza exiliada y firmó el <strong>concordato con la Santa Sede (1801)</strong> (reconocía la religión católica a cambio de no reclamar las tierras confiscadas al clero).</li>
+        <li><strong>Reformas internas</strong>: <strong>Código Civil de 1804</strong> (igualdad ante la ley, libertad, propiedad y separación Iglesia-Estado), libertad económica, asistencia social pública, fomento de la instrucción pública y monumentos en París.</li>
+        <li>Nombrado <strong>cónsul vitalicio (1802)</strong> y <strong>emperador de los franceses (1804)</strong> mediante plebiscito.</li>
+      </ul>
+
+      <h3>5.2 El imperio napoleónico (1805–1815) <span class="page-ref">(pág. 240)</span></h3>
+      <ul>
+        <li>Entre 1805 y 1810 venció a varias coaliciones europeas (Austerlitz, Ulm, Jena, Eylau, Friedland y Wagram), dominando gran parte de Europa occidental.</li>
+        <li>Única excepción: <strong>Reino Unido</strong>, que derrotó a la flota napoleónica en <strong>Trafalgar (1805)</strong> y resistió el bloqueo económico (1806).</li>
+        <li>En los países conquistados puso al frente a familiares o generales franceses, que difundieron las ideas revolucionarias, promulgaron constituciones, implantaron el Código Civil y abolieron los impuestos señoriales y el diezmo.</li>
+      </ul>
+
+      <h3>5.3 La caída de Napoleón <span class="page-ref">(pág. 240)</span></h3>
+      <ul>
+        <li>La dominación francesa provocó movimientos nacionalistas en contra. Tras el fracaso en <strong>Rusia (1812)</strong> y la derrota en <strong>España (1814)</strong>, una coalición (Reino Unido, Austria, Prusia y Rusia) entró en París.</li>
+        <li>Fue desterrado a la isla de <strong>Elba</strong> y se restableció la monarquía en Francia (Luis XVIII).</li>
+        <li>Escapó al año siguiente (<strong>Cien Días</strong>), pero fue derrotado definitivamente en <strong>Waterloo (1815)</strong> y desterrado a la isla de <strong>Santa Elena</strong>, donde murió en 1821.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>6 La época de la Restauración <span class="page-ref">(pág. 242)</span></h2>
+
+      <h3>6.1 La vuelta al absolutismo <span class="page-ref">(pág. 242)</span></h3>
+      <ul>
+        <li>Entre <strong>1814 y 1815</strong>, las potencias vencedoras (Reino Unido, Austria, Prusia y Rusia) se reunieron en el <strong>Congreso de Viena</strong> con dos objetivos: restaurar el Antiguo Régimen (reponer monarcas depuestos) y reconstruir el mapa político de Europa (Francia volvió a sus límites de 1791 y se repartieron territorios sin contar con los deseos de algunos pueblos).</li>
+        <li>Se acordó la convocatoria periódica de congresos diplomáticos y el derecho de intervención en países amenazados por revoluciones.</li>
+        <li>En 1815 se crearon dos alianzas: la <strong>Santa Alianza</strong> (Austria, Prusia y Rusia, luego más estados) y la <strong>Cuádruple Alianza</strong> (Austria, Prusia, Rusia y Reino Unido).</li>
+      </ul>
+
+      <h3>6.2 Las nuevas ideologías <span class="page-ref">(pág. 242)</span></h3>
+      <ul>
+        <li><strong>Liberalismo</strong>: defendía la libertad individual (derechos ciudadanos), la igualdad ante la ley (fin de privilegios) y regímenes constitucionales (soberanía nacional y división de poderes). Se extendió sobre todo entre burgueses y clases populares de grandes ciudades.</li>
+        <li><strong>Nacionalismo</strong>: sostenía que la nación (historia, lengua o cultura comunes) es el marco fundamental de la vida y reclamaba que cada nación tuviera su propio Estado (<strong>estado nación</strong>). Se extendió en territorios sometidos a poder extranjero (Grecia) o que aspiraban a unificarse (Italia y Alemania).</li>
+      </ul>
+
+      <div class="callout-alert">
+        <strong>Control de lectura del PDF (partes cortadas o ilegibles):</strong>
+        <ul>
+          <li><code>[ILEGIBLE - REVISAR PÁG. 230]</code>: línea temporal derecha parcialmente recortada («Dire…», «Ejecu…», «Asamblea Legislati…») y algunos signos de puntuación.</li>
+          <li><code>[ILEGIBLE - REVISAR PÁG. 232]</code>: texto de apoyo junto al mapa con huecos/errores de escaneo.</li>
+          <li><code>[ILEGIBLE - REVISAR PÁG. 234]</code>: cierre de los cuadernos de quejas de Amont, Orleans y Nimes recortado en los márgenes.</li>
+          <li><code>[ILEGIBLE - REVISAR PÁG. 240]</code>: cita de Napoleón y preguntas 1–4 con caracteres cortados al borde izquierdo.</li>
+          <li><code>[ILEGIBLE - REVISAR PÁG. 242]</code>: enunciados de actividades con cortes en los bordes; las páginas 238–239, 241 y 243 no vienen en el PDF.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Examen tipo desarrollo (sin preguntas tipo test)</h2>
+
+      <div class="question">
+        <div class="q-header"><span>1. Explica la diferencia entre reforma y revolución y por qué se llaman «revoluciones burguesas».</span><span class="pts">[1,5 puntos]</span></div>
+        <div class="write-lines"><span></span><span></span><span></span></div>
+        <details>
+          <summary>Ver respuesta desarrollada</summary>
+          <div class="ans-body">La revolución es un cambio rápido y profundo respecto a una situación anterior, mientras que la reforma busca modificar aspectos sin romper de raíz el sistema (las reformas ilustradas no bastaron para salvar el Antiguo Régimen). Se llaman burguesas porque la burguesía protagonizó el proceso y fue el grupo más beneficiado, aunque también participaron otros sectores.</div>
+          <div class="ans-meta"><strong>Palabras clave:</strong> cambio rápido y profundo, Antiguo Régimen, burguesía. <strong>Suele faltar:</strong> aclarar que no es un cambio gradual como una reforma.</div>
+        </details>
+      </div>
+
+      <div class="question">
+        <div class="q-header"><span>2. Resume los cuatro planos en los que transformaron el mundo las revoluciones burguesas.</span><span class="pts">[1,5 puntos]</span></div>
+        <div class="write-lines"><span></span><span></span><span></span></div>
+        <details>
+          <summary>Ver respuesta desarrollada</summary>
+          <div class="ans-body">En lo político, sustituyeron el absolutismo por el liberalismo (derechos, soberanía nacional y división de poderes). En lo económico, la Revolución Industrial desplazó el predominio agrario hacia una economía industrial y urbana. En lo social, pasaron del estamento (privilegio/nacimiento) a la sociedad de clases (mérito y riqueza). En lo artístico, el Neoclasicismo dio paso al Romanticismo y al realismo.</div>
+          <div class="ans-meta"><strong>Palabras clave:</strong> absolutismo/liberalismo, industrial/urbana, estamental/clases, Romanticismo/realismo. <strong>Suele faltar:</strong> mencionar el plano artístico.</div>
+        </details>
+      </div>
+
+      <div class="question">
+        <div class="q-header"><span>3. Señala las causas, la chispa y los rasgos del nuevo Estado surgido en Estados Unidos.</span><span class="pts">[2 puntos]</span></div>
+        <div class="write-lines"><span></span><span></span><span></span><span></span></div>
+        <details>
+          <summary>Ver respuesta desarrollada</summary>
+          <div class="ans-body">Los colonos rechazaban no tener representación en el Parlamento británico, la dependencia comercial, las restricciones al oeste y el despotismo criticado por la Ilustración. La chispa fueron impuestos como la Ley del Timbre (1765), el Acta del Té (1773) y el motín del té de Boston. Tras la guerra (1775–1783), la Declaración de Independencia (1776) y la Paz de Versalles (1783), la Constitución de 1787 creó una república federal con soberanía nacional y división de poderes.</div>
+          <div class="ans-meta"><strong>Palabras clave:</strong> sin representación, motín del té, Declaración de Independencia, Constitución de 1787. <strong>Suele faltar:</strong> vincular el rechazo a los impuestos con la falta de representación parlamentaria.</div>
+        </details>
+      </div>
+
+      <div class="question">
+        <div class="q-header"><span>4. Diferencia entre las causas profundas y la chispa que desencadenó la Revolución Francesa en 1789.</span><span class="pts">[1 punto]</span></div>
+        <div class="write-lines"><span></span><span></span></div>
+        <details>
+          <summary>Ver respuesta desarrollada</summary>
+          <div class="ans-body">Las causas profundas eran políticas/ideológicas (crítica ilustrada y ejemplo americano) y socioeconómicas (malestar de privilegiados, burguesía, campesinos y grupos urbanos). La chispa inmediata fue una doble crisis: alimentaria (malas cosechas y hambre) y financiera (deuda estatal), que obligó a convocar los Estados Generales ante la negativa de los privilegiados a tributar.</div>
+          <div class="ans-meta"><strong>Palabras clave:</strong> crisis alimentaria, crisis financiera, Estados Generales. <strong>Suele faltar:</strong> distinguir el problema de fondo del detonante de 1789.</div>
+        </details>
+      </div>
+
+      <div class="question">
+        <div class="q-header"><span>5. Ordena y explica brevemente las etapas políticas de la Revolución Francesa entre 1789 y 1799.</span><span class="pts">[2 puntos]</span></div>
+        <div class="write-lines"><span></span><span></span><span></span><span></span></div>
+        <details>
+          <summary>Ver respuesta desarrollada</summary>
+          <div class="ans-body">Tras los Estados Generales y el juramento del Juego de Pelota, la Asamblea Constituyente (1789–1791) abolió el feudalismo, aprobó la Declaración de Derechos y la Constitución de 1791. La Asamblea Legislativa (1791–1792) sufrió la guerra exterior y el choque girondinos-jacobinos. La Convención (1792–1795) proclamó la República, ejecutó a Luis XVI y vivió el Terror jacobino de Robespierre. Finalmente, el Directorio (1795–1799) dio paso al Consulado de Napoleón.</div>
+          <div class="ans-meta"><strong>Palabras clave:</strong> Constituyente, Legislativa, Convención, Directorio/Consulado. <strong>Suele faltar:</strong> el papel de la Constitución de 1791 y el cambio de monarquía a República.</div>
+        </details>
+      </div>
+
+      <div class="question">
+        <div class="q-header"><span>6. Explica la obra interna de Napoleón y las razones de su caída definitiva.</span><span class="pts">[1 punto]</span></div>
+        <div class="write-lines"><span></span><span></span><span></span></div>
+        <details>
+          <summary>Ver respuesta desarrollada</summary>
+          <div class="ans-body">Pacificó Francia (Concordato de 1801) y promulgó el Código Civil de 1804 (igualdad ante la ley, propiedad, libertad y separación Iglesia-Estado), además de impulsar la instrucción y la asistencia pública. Cayó por los movimientos nacionalistas, el desastre en Rusia (1812), la derrota en España (1814), las coaliciones europeas y la derrota final en Waterloo (1815).</div>
+          <div class="ans-meta"><strong>Palabras clave:</strong> Código Civil de 1804, Concordato, Rusia/España, Waterloo. <strong>Suele faltar:</strong> citar la resistencia nacionalista y el bloqueo británico.</div>
+        </details>
+      </div>
+
+      <div class="question">
+        <div class="q-header"><span>7. ¿Qué acuerdos tomó el Congreso de Viena y por qué no frenó al liberalismo ni al nacionalismo?</span><span class="pts">[1 punto]</span></div>
+        <div class="write-lines"><span></span><span></span><span></span></div>
+        <details>
+          <summary>Ver respuesta desarrollada</summary>
+          <div class="ans-body">Buscó restaurar el Antiguo Régimen, rehacer el mapa europeo (Francia a límites de 1791), convocar congresos periódicos, aplicar el principio de intervención y formar la Santa y Cuádruple Alianza. No frenó las nuevas ideas porque el trazado ignoró a los pueblos y el liberalismo (derechos, constituciones) y el nacionalismo (Estado-nación) ya habían calado en la sociedad.</div>
+          <div class="ans-meta"><strong>Palabras clave:</strong> principio de intervención, alianzas, liberalismo, nacionalismo. <strong>Suele faltar:</strong> explicar el conflicto entre fronteras impuestas y nación.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
